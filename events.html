@@ -396,6 +396,11 @@ a.vibe{flex-direction:column;align-items:flex-start;justify-content:flex-end}
 .browse .song .tags span{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark)}
 .browse .song button.start{margin-left:auto;padding:8px 12px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;font-size:13px;flex:none}
 .noscript-note{margin:0 16px 8px;font-size:13px;color:var(--muted)}
+
+/* G watermark as the background layer of the main Celebrations screen */
+#app-celebrations{position:relative;overflow:hidden;min-height:calc(100vh - 150px)}
+.g-watermark.celebrations{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(92%,420px);height:auto;aspect-ratio:1;opacity:.10;z-index:0;pointer-events:none;user-select:none;mix-blend-mode:multiply;object-fit:contain}
+html[dir="rtl"] .g-watermark.celebrations{left:50%;right:auto;transform:translate(-50%,-50%)}
 </style>
 </head>
 <body data-page="events">
@@ -439,7 +444,7 @@ a.vibe{flex-direction:column;align-items:flex-start;justify-content:flex-end}
 
   <!-- App level: Celebrations library -->
   <section class="screen" id="app-celebrations">
-    <img class="g-watermark page" data-img="gatherly_glyph" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true">
+    <img class="g-watermark celebrations" data-img="gatherly_glyph" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true">
     <div class="libhead"><div><div class="small muted">GLIK</div><h1>Celebrations</h1></div></div>
     <div class="actions"><button class="primary">+ Create</button><button>Join with code</button></div>
     <div class="invite">
@@ -467,7 +472,6 @@ a.vibe{flex-direction:column;align-items:flex-start;justify-content:flex-end}
 
   <!-- App level: Activity -->
   <section class="screen" id="app-activity">
-    <img class="g-watermark page" data-img="gatherly_glyph" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true">
     <div class="libhead"><h1>Activity</h1></div>
     <div class="list">
       <div class="item"><img data-img="sunset_surf" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt=""><div class="txt"><b>Invitation to Elie &amp; Yaara’s B’nai Mitzvah</b>Maya invited you. Includes 3 events.<div class="btns" style="display:flex;gap:8px;margin-top:8px"><button style="background:var(--teal);color:#fff;border-radius:12px;padding:7px 14px">Accept</button><button style="background:#f1f6f5;border-radius:12px;padding:7px 14px">Decline</button></div></div><span class="when">2m</span></div>
@@ -481,7 +485,6 @@ a.vibe{flex-direction:column;align-items:flex-start;justify-content:flex-end}
 
   <!-- App level: Me -->
   <section class="screen" id="app-me">
-    <img class="g-watermark page" data-img="gatherly_glyph" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true">
     <div class="libhead"><h1>Me</h1></div>
     <div class="profile"><div class="avatar">AP</div><div><b style="font-size:20px">Aaron</b><div class="small" style="opacity:.85">Nickname · Edit</div></div></div>
     <div class="menu-list">
@@ -497,7 +500,6 @@ a.vibe{flex-direction:column;align-items:flex-start;justify-content:flex-end}
   <!-- Celebration shell -->
   <section class="screen active" id="app-celebration">
     <header class="hero">
-      <img class="g-watermark hero" data-img="gatherly_glyph" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true">
       <img class="bg" data-img="elie_yaara_hero" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
       <img class="fg" data-img="elie_yaara_hero" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Elie and Yaara standing together by a stone wall overlooking the coast" style="object-fit:contain">
       <div class="hero-top">
@@ -526,7 +528,6 @@ a.vibe{flex-direction:column;align-items:flex-start;justify-content:flex-end}
 
     <!-- Moments -->
     <div class="tab active hidden" id="tab-moments">
-      <img class="g-watermark moments" data-img="gatherly_glyph" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true">
       <div class="strip" aria-label="Live photo strip">
         <div class="new">Live<br>photos</div>
         <img data-img="ocean_adventure" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
@@ -617,7 +618,6 @@ a.vibe{flex-direction:column;align-items:flex-start;justify-content:flex-end}
 
     <!-- Events -->
     <div class="tab" id="tab-events">
-      <img class="g-watermark events" data-img="gatherly_glyph" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true">
       <div class="evhead"><h2 style="margin:0">Events</h2><button class="menu" id="itinBtn">Itinerary ▾</button></div>
       <div class="note">Your invitation includes 4 events</div>
       <div class="weather"><div><b>San Diego</b><div class="small muted">Sunny · Light jacket in the evening</div></div><b style="font-size:26px">72°F</b></div>
