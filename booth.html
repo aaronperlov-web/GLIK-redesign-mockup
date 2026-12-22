@@ -415,11 +415,11 @@ html[dir="rtl"] .g-watermark.celebrations{left:50%;right:auto;transform:translat
           <span aria-hidden="true">▾</span>
         </button>
         <div class="lang-menu hidden" id="langMenu" role="menu" aria-label="Choose app language">
-          <button role="menuitemradio" aria-checked="true" data-lang="en-US">🇺🇸 English (US)</button>
-          <button role="menuitemradio" aria-checked="false" data-lang="en-CA">🇨🇦 English (CA)</button>
-          <button role="menuitemradio" aria-checked="false" data-lang="fr">🇫🇷 Français</button>
-          <button role="menuitemradio" aria-checked="false" data-lang="he">🇮🇱 עברית</button>
-          <button role="menuitemradio" aria-checked="false" data-lang="es-MX">🇲🇽 Español (México)</button>
+          <button role="menuitemradio" aria-checked="true" data-lang="en-US" lang="en-US">🇺🇸 English (US)</button>
+          <button role="menuitemradio" aria-checked="false" data-lang="en-CA" lang="en-CA">🇨🇦 English (CA)</button>
+          <button role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr">🇫🇷 Français</button>
+          <button role="menuitemradio" aria-checked="false" data-lang="he" lang="he">🇮🇱 עברית</button>
+          <button role="menuitemradio" aria-checked="false" data-lang="es-MX" lang="es-MX">🇲🇽 Español (México)</button>
         </div>
       </div>
       <a href="activity.html" class="top-bell" id="topBell" aria-label="Notifications, Activity, 4 unread">
@@ -488,7 +488,7 @@ html[dir="rtl"] .g-watermark.celebrations{left:50%;right:auto;transform:translat
     <div class="libhead"><h1>Me</h1></div>
     <div class="profile"><div class="avatar">AP</div><div><b style="font-size:20px">Aaron</b><div class="small" style="opacity:.85">Nickname · Edit</div></div></div>
     <div class="menu-list">
-      <div>Language <span>English (US) ›</span></div>
+      <div>Language <span id="meLanguage">English (US) ›</span></div>
       <div>Celebration Alerts <span>On ›</span></div>
       <div>Morning summary <span>8 AM ›</span></div>
       <div>Temperature units <span>°F ›</span></div>
@@ -945,37 +945,208 @@ html[dir="rtl"] .g-watermark.celebrations{left:50%;right:auto;transform:translat
     history.replaceState(null, '', '#activity');
   });
 
-  // Top app bar: language toggle, using the languages offered by the original app
+  // Top app bar: language toggle, using the languages offered by the original app.
+  // Menu labels are each language's own name (see AppLanguage.nativeName in the app).
   var langNames = {
-    'en-US': {short:'EN', dir:'ltr'},
-    'en-CA': {short:'EN', dir:'ltr'},
-    'fr': {short:'FR', dir:'ltr'},
-    'he': {short:'HE', dir:'rtl'},
-    'es-MX': {short:'ES', dir:'ltr'}
+    'en-US': {short:'EN', dir:'ltr', native:'English (US)'},
+    'en-CA': {short:'EN', dir:'ltr', native:'English (CA)'},
+    'fr': {short:'FR', dir:'ltr', native:'Français'},
+    'he': {short:'עב', dir:'rtl', native:'עברית'},
+    'es-MX': {short:'ES', dir:'ltr', native:'Español (México)'}
   };
-  var translations = {
-    'fr': {'Moments':'Moments','Events':'Événements','Booth':'Studio','Messages':'Messages','Music':'Musique','Celebrations':'Célébrations','Activity':'Activité','Me':'Moi'},
-    'he': {'Moments':'רגעים','Events':'אירועים','Booth':'תא הצילום','Messages':'הודעות','Music':'מוזיקה','Celebrations':'חגיגות','Activity':'פעילות','Me':'אני'},
-    'es-MX': {'Moments':'Momentos','Events':'Eventos','Booth':'Cabina','Messages':'Mensajes','Music':'Música','Celebrations':'Celebraciones','Activity':'Actividad','Me':'Yo'}
-  };
-  var textNodes = [];
-  $$('.ctabs [data-tab], .bottomnav [data-app], .libhead h1').forEach(function(el){
-    Array.prototype.forEach.call(el.childNodes, function(n){
-      if (n.nodeType === 3 && n.textContent.trim()) textNodes.push({node:n, en:n.textContent});
+  /* GLIK_I18N_START */
+  var I18N = {"fr":{"GLIK photo-heavy redesign mockup":"Maquette de refonte GLIK axée sur les photos","GLIK redesign mockup":"Maquette de refonte GLIK","redesign mockup":"maquette de refonte","based on":"d’après","Choose app language":"Choisir la langue de l’application","Notifications, Activity, 4 unread":"Notifications, Activité, 4 non lues","Mockup pages":"Pages de la maquette","Celebrations":"Célébrations","Moments":"Moments","Events":"Événements","Booth":"Studio","Messages":"Messages","Music":"Musique","Host queue":"File de l’hôte","Activity":"Activité","Me":"Moi","+ Create":"+ Créer","Join with code":"Rejoindre avec un code","Celebration hero for an invitation preview":"Image de célébration pour l’aperçu d’une invitation","Invitation from Maya · B’nai Mitzvah":"Invitation de Maya · B’nai Mitzvah","Your invitation includes 3 events: Welcome Dinner, Shabbat Service, Saturday Night Party":"Votre invitation comprend 3 événements : dîner de bienvenue, office de Shabbat, fête du samedi soir","Accept":"Accepter","Decline":"Refuser","Elie and Yaara":"Elie et Yaara","● Live":"● En direct","Live":"En direct","San Diego · This weekend":"San Diego · Ce week-end","Ocean adventure":"Aventure océanique","Anticipation · 12 days":"Anticipation · 12 jours","Anticipation":"Anticipation","12 days":"12 jours","Family Ocean Trip":"Voyage en famille au bord de l’océan","Family trip":"Voyage en famille","Growing up":"Grandir","Memory capsule":"Capsule de souvenirs","Growing Up Together":"Grandir ensemble","Past celebration":"Célébration passée","Invitation to Elie & Yaara’s B’nai Mitzvah":"Invitation au B’nai Mitzvah d’Elie et Yaara","Maya invited you. Includes 3 events.":"Maya vous a invité. Comprend 3 événements.","Branch invitation: Shared alternate plan":"Invitation à une branche : programme alternatif partagé","Beach morning with Grandma · Accept or decline":"Matinée à la plage avec Grand-mère · Accepter ou refuser","3 unread messages":"3 messages non lus","@everyone: Dinner starts at 6:30. Jump to first unread.":"@everyone : Le dîner commence à 6:30. Aller au premier message non lu.","New photos in Moments":"Nouvelles photos dans Moments","12 new photos were shared.":"12 nouvelles photos ont été partagées.","Guest Song Reel":"Carrousel des chansons des invités","A song you liked was added to the reel.":"Une chanson que vous avez aimée a été ajoutée au carrousel.","Morning summary":"Résumé du matin","Today’s events, weather and clothing guidance.":"Événements du jour, météo et conseils vestimentaires.","Yesterday":"Hier","Nickname · Edit":"Surnom · Modifier","Nickname":"Surnom","Edit":"Modifier","Language":"Langue","Celebration Alerts":"Alertes de célébration","On ›":"Activées ›","On":"Activées","Temperature units":"Unités de température","Blocked participants":"Participants bloqués","Account":"Compte","Elie and Yaara standing together by a stone wall overlooking the coast":"Elie et Yaara debout ensemble près d’un mur de pierre surplombant la côte","Back to Celebrations":"Retour aux célébrations","Host ▾":"Hôte ▾","Host":"Hôte","Activity, 4 unread":"Activité, 4 non lues","● Live · Celebration weekend":"● En direct · Week-end de célébration","Live · Celebration weekend":"En direct · Week-end de célébration","Celebration weekend":"Week-end de célébration","Elie & Yaara · Friday–Sunday · San Diego":"Elie et Yaara · Vendredi–dimanche · San Diego","Friday–Sunday":"Vendredi–dimanche","Celebration tabs":"Onglets de la célébration","Live photo strip":"Bande de photos en direct","photos":"photos","Getting started":"Premiers pas","Dismiss":"Ignorer","Turn on Celebration Alerts":"Activer les alertes de célébration","Add events to calendar":"Ajouter les événements au calendrier","Share a photo":"Partager une photo","Suggest a song":"Proposer une chanson","Filters":"Filtres","All":"Tout","Photos":"Photos","Video":"Vidéo","Audio":"Audio","Mine":"Les miennes","Shuffle":"Mélanger","Layout":"Disposition","Feed":"Fil","Grid":"Grille","↑ 3 new moments":"↑ 3 nouveaux moments","3 new moments":"3 nouveaux moments","Saturday · Saturday Night Party":"Samedi · Fête du samedi soir","Saturday":"Samedi","Saturday Night Party":"Fête du samedi soir","Uncle":"Oncle","Photo":"Photo","Family by the ocean with a paddleboard":"Famille au bord de l’océan avec une planche à pagaie","So proud of you both!":"Tellement fiers de vous deux !","Love":"J’adore","Celebrate":"Célébrer","Like":"J’aime","· View all":"· Tout voir","View all":"Tout voir","Cousin":"Cousine","Surfer at sunset":"Surfeur au coucher du soleil","Sunset before the party":"Coucher de soleil avant la fête","Wow":"Waouh","Laugh":"Rire","Grandpa":"Grand-père","Grandfather":"Grand-père","Audio blessing · 1:12":"Bénédiction audio · 1:12","Audio blessing":"Bénédiction audio","Awesome":"Génial","Friday · Welcome Dinner":"Vendredi · Dîner de bienvenue","Friday":"Vendredi","Welcome Dinner":"Dîner de bienvenue","Honoree":"Célébré","Elie and Yaara posing in figure-shaped cutouts":"Elie et Yaara posant dans des découpes en forme de personnages","Growing up together":"Grandir ensemble","Aunt":"Tante","Music stage artwork":"Illustration de scène musicale","Ready for the dance floor":"Prêts pour la piste de danse","Itinerary ▾":"Itinéraire ▾","Itinerary":"Itinéraire","Your invitation includes 4 events":"Votre invitation comprend 4 événements","Sunny · Light jacket in the evening":"Ensoleillé · Veste légère le soir","Sunny":"Ensoleillé","Light jacket in the evening":"Veste légère le soir","Directions":"Itinéraire","Next":"Suivant","Shabbat Service":"Office de Shabbat","Congregation hall · Full address shown here":"Salle de la congrégation · Adresse complète affichée ici","Congregation hall":"Salle de la congrégation","Full address shown here":"Adresse complète affichée ici","Leave by":"Partir avant","about":"environ","min drive":"min de route","⑂ Shared alternate plan":"⑂ Programme alternatif partagé","Shared alternate plan":"Programme alternatif partagé","Beach afternoon":"Après-midi à la plage","Suggested by Grandma · Joining this plan: Grandma, David":"Proposé par Grand-mère · Participent à ce programme : Grand-mère, David","Suggested by Grandma":"Proposé par Grand-mère","Joining this plan: Grandma, David":"Participent à ce programme : Grand-mère, David","Grandma":"Grand-mère","overnight":"toute la nuit","Ends Sunday 12:30 AM · Ballroom":"Se termine dimanche à 00:30 · Salle de bal","Sunday":"Dimanche","Ballroom":"Salle de bal","🎵 Playlist":"🎵 Playlist","Playlist":"Playlist","Travel":"Voyage","Travel recommendations":"Recommandations de voyage","Map search ›":"Recherche sur la carte ›","Map search":"Recherche sur la carte","Add or edit events":"Ajouter ou modifier des événements","Modify or Suggest Itinerary":"Modifier ou proposer un itinéraire","AI itinerary":"Itinéraire IA","Import itinerary":"Importer un itinéraire","Manage co-administrator":"Gérer les coadministrateurs","Print or save schedule PDF":"Imprimer ou enregistrer le programme en PDF","Add to calendar":"Ajouter au calendrier","‹ Back":"‹ Retour","Back":"Retour","Memory Booth":"Cabine à souvenirs","Share a photo, a short video or a voice blessing.":"Partagez une photo, une courte vidéo ou une bénédiction vocale.","📷 Photo":"📷 Photo","🎥 Video":"🎥 Vidéo","🎙️ Audio":"🎙️ Audio","Take a photo or add from library":"Prendre une photo ou en ajouter depuis la bibliothèque","Up to 20 seconds":"Jusqu’à 20 secondes","Record a blessing":"Enregistrer une bénédiction","Record":"Enregistrer","Preview":"Aperçu","Consent to share":"Autorisation de partage","Submit":"Envoyer","Your uploads":"Vos envois","Waiting for review":"En attente de révision","Private group conversation · members only":"Conversation de groupe privée · membres uniquement","Can’t wait to see everyone tonight!":"Hâte de voir tout le monde ce soir !","Dinner starts at 6:30.":"Le dîner commence à 6:30.","— First unread —":"— Premier message non lu —","First unread":"Premier message non lu","You":"Vous","David: Dinner starts at 6:30.":"David : Le dîner commence à 6:30.","We’ll be there!":"Nous serons là !","@Aaron is the playlist ready?":"@Aaron, la playlist est-elle prête ?","is the playlist ready?":"la playlist est-elle prête ?","Message the celebration…":"Écrire à la célébration…","Music artwork":"Illustration musicale","Mood Vibes":"Ambiances musicales","🎉 Party":"🎉 Fête","🌊 Chill":"🌊 Détente","✨ Feel-good":"✨ Bonne humeur","💛 Throwback":"💛 Rétro","Party":"Fête","Chill":"Détente","Feel-good":"Bonne humeur","Feel-Good":"Bonne humeur","Throwback":"Rétro","Start swiping ›":"Commencer à balayer ›","Start swiping":"Commencer à balayer","Start a Party swipe session":"Démarrer une session de balayage Fête","Start a Chill swipe session":"Démarrer une session de balayage Détente","Start a Feel-good swipe session":"Démarrer une session de balayage Bonne humeur","Start a Throwback swipe session":"Démarrer une session de balayage Rétro","Discover":"Découvrir","Recommended tracks by mood and genre · placeholder data":"Morceaux recommandés par ambiance et genre · données d’exemple","placeholder data":"données d’exemple","Discovery views":"Vues de découverte","Swipe":"Balayer","Browse":"Parcourir","Swipe through tracks":"Balayer les morceaux","Session:":"Session :","All moods":"Toutes les ambiances","Done":"Terminé","You’ve seen every track in this session":"Vous avez vu tous les morceaux de cette session","Saved tracks are listed below. Pick another vibe to keep discovering.":"Les morceaux enregistrés sont listés ci-dessous. Choisissez une autre ambiance pour continuer à découvrir.","Start again":"Recommencer","Skip track":"Passer le morceau","Undo last swipe":"Annuler le dernier balayage","Save track":"Enregistrer le morceau","Save":"Enregistrer","Skip":"Passer","← Swipe left to skip · Swipe right to save →":"← Balayez à gauche pour passer · Balayez à droite pour enregistrer →","Swiping needs JavaScript. You can still browse the recommended tracks below.":"Le balayage nécessite JavaScript. Vous pouvez toujours parcourir les morceaux recommandés ci-dessous.","Saved tracks":"Morceaux enregistrés","Swipe right or tap ♥ to save a track.":"Balayez à droite ou touchez ♥ pour enregistrer un morceau.","Browse recommended tracks":"Parcourir les morceaux recommandés","Browse recommendations":"Parcourir les recommandations","Filter by mood, then start swiping from any track":"Filtrez par ambiance, puis commencez à balayer depuis n’importe quel morceau","Mood filter":"Filtre d’ambiance","Swipe ›":"Balayer ›","Guest pick by Sara":"Choix d’invité par Sara","Guest pick by Elie":"Choix d’invité par Elie","Guest pick by Yaara":"Choix d’invité par Yaara","Guest pick by David":"Choix d’invité par David","Guest pick by Maya":"Choix d’invité par Maya","Guest pick by Grandpa":"Choix d’invité par Grand-père","Guest pick":"Choix d’invité","Dance track":"Morceau dansant","Dance-floor anthem":"Hymne de piste de danse","Celebration pop":"Pop de célébration","Late-night remix":"Remix nocturne","Sunset song":"Chanson du coucher de soleil","Ocean breeze":"Brise océane","Acoustic evening":"Soirée acoustique","Soft piano":"Piano doux","Sunny singalong":"Chanson ensoleillée à reprendre en chœur","Good-day groove":"Groove de belle journée","Family favorite":"Préféré de la famille","Happy chorus":"Refrain joyeux","Old-school dance hit":"Tube dance old school","Classic ballad":"Ballade classique","Retro party song":"Chanson de fête rétro","Pop":"Pop","Dance":"Dance","Electronic":"Électro","Acoustic":"Acoustique","Ambient":"Ambient","Instrumental":"Instrumental","Funk":"Funk","Indie":"Indie","Retro pop":"Pop rétro","Disco":"Disco","Soul":"Soul","Recommended tracks":"Morceaux recommandés","Guest Song Reel · Rankings":"Carrousel des chansons des invités · Classement","Rankings":"Classement","4 of 10 choices made":"4 choix sur 10 effectués","Submitted by Sara":"Proposé par Sara","Submitted by David":"Proposé par David","Submitted by Maya":"Proposé par Maya","Submitted by":"Proposé par","Guest Song Board":"Tableau des chansons des invités","Event playlist":"Playlist de l’événement","Create playlist in Apple Music or Spotify":"Créer une playlist dans Apple Music ou Spotify","Capture":"Capture","App navigation":"Navigation de l’application","Manage Events":"Gérer les événements","Create Guest Invitations":"Créer des invitations pour les invités","Invite & Notify":"Inviter et notifier","Celebration updates":"Mises à jour de la célébration","Co-administrator":"Coadministrateur","Review queue":"File de révision","3 pending ›":"3 en attente ›","3 pending":"3 en attente","pending":"en attente","Itinerary tools":"Outils d’itinéraire","Close":"Fermer","Review queue · 3 pending":"File de révision · 3 en attente","Approve":"Approuver","Reject":"Rejeter","Delete":"Supprimer","Moment":"Moment","Comments":"Commentaires","⬇ Save to library":"⬇ Enregistrer dans la bibliothèque","Save to library":"Enregistrer dans la bibliothèque","↗ Share":"↗ Partager","Share":"Partager","‹ Previous":"‹ Précédent","Previous":"Précédent","Next ›":"Suivant ›","based on docs/redesign-proposal.md":"d’après docs/redesign-proposal.md","about 18 min drive":"environ 18 min de route","about 15 min drive":"environ 15 min de route","°F ›":"°C ›"},"he":{"GLIK photo-heavy redesign mockup":"הדמיית עיצוב מחדש של GLIK עם דגש על תמונות","GLIK redesign mockup":"הדמיית העיצוב מחדש של GLIK","redesign mockup":"הדמיית העיצוב מחדש","based on":"מבוסס על","Choose app language":"בחירת שפת האפליקציה","Notifications, Activity, 4 unread":"התראות, פעילות, 4 שלא נקראו","Mockup pages":"דפי ההדמיה","Celebrations":"חגיגות","Moments":"רגעים","Events":"אירועים","Booth":"תא הצילום","Messages":"הודעות","Music":"מוזיקה","Host queue":"תור המארח","Activity":"פעילות","Me":"אני","+ Create":"+ יצירה","Join with code":"הצטרפות עם קוד","Celebration hero for an invitation preview":"תמונת חגיגה לתצוגה מקדימה של הזמנה","Invitation from Maya · B’nai Mitzvah":"הזמנה מ-Maya · B’nai Mitzvah","Your invitation includes 3 events: Welcome Dinner, Shabbat Service, Saturday Night Party":"ההזמנה שלך כוללת 3 אירועים: ארוחת ערב פתיחה, תפילת שבת, מסיבת מוצאי שבת","Accept":"אישור","Decline":"דחייה","Elie and Yaara":"אלי ויערה","● Live":"● בשידור חי","Live":"בשידור חי","San Diego · This weekend":"סן דייגו · בסוף השבוע","Ocean adventure":"הרפתקה באוקיינוס","Anticipation · 12 days":"ציפייה · 12 ימים","Anticipation":"ציפייה","12 days":"12 ימים","Family Ocean Trip":"טיול משפחתי לאוקיינוס","Family trip":"טיול משפחתי","Growing up":"לגדול","Memory capsule":"קפסולת זיכרונות","Growing Up Together":"לגדול ביחד","Past celebration":"חגיגה קודמת","Invitation to Elie & Yaara’s B’nai Mitzvah":"הזמנה ל-B’nai Mitzvah של אלי ויערה","Maya invited you. Includes 3 events.":"Maya הזמינה אותך. כולל 3 אירועים.","Branch invitation: Shared alternate plan":"הזמנה להסתעפות: תוכנית חלופית משותפת","Beach morning with Grandma · Accept or decline":"בוקר בחוף עם סבתא · אישור או דחייה","3 unread messages":"3 הודעות שלא נקראו","@everyone: Dinner starts at 6:30. Jump to first unread.":"@everyone: ארוחת הערב מתחילה ב-6:30. מעבר להודעה הראשונה שלא נקראה.","New photos in Moments":"תמונות חדשות ברגעים","12 new photos were shared.":"שותפו 12 תמונות חדשות.","Guest Song Reel":"קרוסלת שירי האורחים","A song you liked was added to the reel.":"שיר שאהבת נוסף לקרוסלה.","Morning summary":"סיכום בוקר","Today’s events, weather and clothing guidance.":"אירועי היום, מזג האוויר והמלצות לבוש.","Yesterday":"אתמול","Nickname · Edit":"כינוי · עריכה","Nickname":"כינוי","Edit":"עריכה","Language":"שפה","Celebration Alerts":"התראות חגיגה","On ›":"מופעל ›","On":"מופעל","Temperature units":"יחידות טמפרטורה","Blocked participants":"משתתפים חסומים","Account":"חשבון","Elie and Yaara standing together by a stone wall overlooking the coast":"אלי ויערה עומדים יחד ליד קיר אבן המשקיף אל החוף","Back to Celebrations":"חזרה לחגיגות","Host ▾":"מארח ▾","Host":"מארח","Activity, 4 unread":"פעילות, 4 שלא נקראו","● Live · Celebration weekend":"● בשידור חי · סוף שבוע של חגיגה","Live · Celebration weekend":"בשידור חי · סוף שבוע של חגיגה","Celebration weekend":"סוף שבוע של חגיגה","Elie & Yaara · Friday–Sunday · San Diego":"אלי ויערה · שישי–ראשון · סן דייגו","Friday–Sunday":"שישי–ראשון","Celebration tabs":"לשוניות החגיגה","Live photo strip":"רצועת תמונות חיות","photos":"תמונות","Getting started":"מתחילים","Dismiss":"סגירה","Turn on Celebration Alerts":"הפעלת התראות חגיגה","Add events to calendar":"הוספת אירועים ליומן","Share a photo":"שיתוף תמונה","Suggest a song":"הציעו שיר","Filters":"מסננים","All":"הכול","Photos":"תמונות","Video":"וידאו","Audio":"שמע","Mine":"שלי","Shuffle":"ערבוב","Layout":"פריסה","Feed":"פיד","Grid":"רשת","↑ 3 new moments":"↑ 3 רגעים חדשים","3 new moments":"3 רגעים חדשים","Saturday · Saturday Night Party":"שבת · מסיבת מוצאי שבת","Saturday":"שבת","Saturday Night Party":"מסיבת מוצאי שבת","Uncle":"דוד","Photo":"תמונה","Family by the ocean with a paddleboard":"משפחה ליד האוקיינוס עם גלשן חתירה","So proud of you both!":"כל כך גאים בשניכם!","Love":"אהבה","Celebrate":"חגיגה","Like":"לייק","· View all":"· הצגת הכול","View all":"הצגת הכול","Cousin":"בת דודה","Surfer at sunset":"גולש בשקיעה","Sunset before the party":"שקיעה לפני המסיבה","Wow":"וואו","Laugh":"צחוק","Grandpa":"סבא","Grandfather":"סבא","Audio blessing · 1:12":"ברכה קולית · 1:12","Audio blessing":"ברכה קולית","Awesome":"מעולה","Friday · Welcome Dinner":"שישי · ארוחת ערב פתיחה","Friday":"שישי","Welcome Dinner":"ארוחת ערב פתיחה","Honoree":"חוגג","Elie and Yaara posing in figure-shaped cutouts":"אלי ויערה מצטלמים בתוך לוחות גזורים בצורת דמויות","Growing up together":"לגדול ביחד","Aunt":"דודה","Music stage artwork":"איור של במת מוזיקה","Ready for the dance floor":"מוכנים לרחבת הריקודים","Itinerary ▾":"מסלול ▾","Itinerary":"מסלול","Your invitation includes 4 events":"ההזמנה שלך כוללת 4 אירועים","Sunny · Light jacket in the evening":"שמשי · ז׳קט קל בערב","Sunny":"שמשי","Light jacket in the evening":"ז׳קט קל בערב","Directions":"הוראות הגעה","Next":"הבא","Shabbat Service":"תפילת שבת","Congregation hall · Full address shown here":"אולם הקהילה · הכתובת המלאה מוצגת כאן","Congregation hall":"אולם הקהילה","Full address shown here":"הכתובת המלאה מוצגת כאן","Leave by":"לצאת עד","about":"בערך","min drive":"דק׳ נסיעה","⑂ Shared alternate plan":"⑂ תוכנית חלופית משותפת","Shared alternate plan":"תוכנית חלופית משותפת","Beach afternoon":"אחר צהריים בחוף","Suggested by Grandma · Joining this plan: Grandma, David":"הוצע על ידי סבתא · מצטרפים לתוכנית: סבתא, David","Suggested by Grandma":"הוצע על ידי סבתא","Joining this plan: Grandma, David":"מצטרפים לתוכנית: סבתא, David","Grandma":"סבתא","overnight":"כל הלילה","Ends Sunday 12:30 AM · Ballroom":"מסתיים ביום ראשון ב-00:30 · אולם הנשפים","Sunday":"ראשון","Ballroom":"אולם הנשפים","🎵 Playlist":"🎵 פלייליסט","Playlist":"פלייליסט","Travel":"נסיעות","Travel recommendations":"המלצות נסיעה","Map search ›":"חיפוש במפה ›","Map search":"חיפוש במפה","Add or edit events":"הוספה או עריכה של אירועים","Modify or Suggest Itinerary":"שינוי או הצעה של מסלול","AI itinerary":"מסלול AI","Import itinerary":"ייבוא מסלול","Manage co-administrator":"ניהול מנהל משותף","Print or save schedule PDF":"הדפסה או שמירה של לוח הזמנים כ-PDF","Add to calendar":"הוספה ליומן","‹ Back":"‹ חזרה","Back":"חזרה","Memory Booth":"תא הזיכרונות","Share a photo, a short video or a voice blessing.":"שתפו תמונה, סרטון קצר או ברכה קולית.","📷 Photo":"📷 תמונה","🎥 Video":"🎥 וידאו","🎙️ Audio":"🎙️ שמע","Take a photo or add from library":"צילום תמונה או הוספה מהספרייה","Up to 20 seconds":"עד 20 שניות","Record a blessing":"הקלטת ברכה","Record":"הקלטה","Preview":"תצוגה מקדימה","Consent to share":"הסכמה לשיתוף","Submit":"שליחה","Your uploads":"ההעלאות שלך","Waiting for review":"ממתין לבדיקה","Private group conversation · members only":"שיחה קבוצתית פרטית · לחברים בלבד","Can’t wait to see everyone tonight!":"לא יכולה לחכות לראות את כולם הערב!","Dinner starts at 6:30.":"ארוחת הערב מתחילה ב-6:30.","— First unread —":"— ההודעה הראשונה שלא נקראה —","First unread":"ההודעה הראשונה שלא נקראה","You":"את/ה","David: Dinner starts at 6:30.":"David: ארוחת הערב מתחילה ב-6:30.","We’ll be there!":"אנחנו נגיע!","@Aaron is the playlist ready?":"@Aaron, הפלייליסט מוכן?","is the playlist ready?":"הפלייליסט מוכן?","Message the celebration…":"כתיבת הודעה לחגיגה…","Music artwork":"איור מוזיקלי","Mood Vibes":"אווירות מוזיקליות","🎉 Party":"🎉 מסיבה","🌊 Chill":"🌊 רגוע","✨ Feel-good":"✨ מצב רוח טוב","💛 Throwback":"💛 נוסטלגיה","Party":"מסיבה","Chill":"רגוע","Feel-good":"מצב רוח טוב","Feel-Good":"מצב רוח טוב","Throwback":"נוסטלגיה","Start swiping ›":"התחילו להחליק ›","Start swiping":"התחילו להחליק","Start a Party swipe session":"התחלת סשן החלקה של מסיבה","Start a Chill swipe session":"התחלת סשן החלקה של רגוע","Start a Feel-good swipe session":"התחלת סשן החלקה של מצב רוח טוב","Start a Throwback swipe session":"התחלת סשן החלקה של נוסטלגיה","Discover":"גילוי","Recommended tracks by mood and genre · placeholder data":"רצועות מומלצות לפי מצב רוח וז׳אנר · נתונים לדוגמה","placeholder data":"נתונים לדוגמה","Discovery views":"תצוגות גילוי","Swipe":"החלקה","Browse":"עיון","Swipe through tracks":"החלקה בין רצועות","Session:":"סשן:","All moods":"כל מצבי הרוח","Done":"סיום","You’ve seen every track in this session":"ראיתם את כל הרצועות בסשן הזה","Saved tracks are listed below. Pick another vibe to keep discovering.":"הרצועות השמורות מופיעות למטה. בחרו אווירה אחרת כדי להמשיך לגלות.","Start again":"להתחיל מחדש","Skip track":"דילוג על הרצועה","Undo last swipe":"ביטול ההחלקה האחרונה","Save track":"שמירת הרצועה","Save":"שמירה","Skip":"דילוג","← Swipe left to skip · Swipe right to save →":"← החליקו שמאלה לדילוג · החליקו ימינה לשמירה →","Swiping needs JavaScript. You can still browse the recommended tracks below.":"ההחלקה דורשת JavaScript. עדיין אפשר לעיין ברצועות המומלצות למטה.","Saved tracks":"רצועות שמורות","Swipe right or tap ♥ to save a track.":"החליקו ימינה או הקישו על ♥ כדי לשמור רצועה.","Browse recommended tracks":"עיון ברצועות מומלצות","Browse recommendations":"עיון בהמלצות","Filter by mood, then start swiping from any track":"סננו לפי מצב רוח, ואז התחילו להחליק מכל רצועה","Mood filter":"מסנן מצבי רוח","Swipe ›":"החלקה ›","Guest pick by Sara":"בחירת אורחת של Sara","Guest pick by Elie":"בחירת אורח של אלי","Guest pick by Yaara":"בחירת אורחת של יערה","Guest pick by David":"בחירת אורח של David","Guest pick by Maya":"בחירת אורחת של Maya","Guest pick by Grandpa":"בחירת אורח של סבא","Guest pick":"בחירת אורח","Dance track":"רצועת ריקודים","Dance-floor anthem":"המנון רחבת הריקודים","Celebration pop":"פופ חגיגי","Late-night remix":"רמיקס של שעות הלילה","Sunset song":"שיר שקיעה","Ocean breeze":"בריזה מהאוקיינוס","Acoustic evening":"ערב אקוסטי","Soft piano":"פסנתר רך","Sunny singalong":"שיר שמשי לשירה בציבור","Good-day groove":"גרוב של יום טוב","Family favorite":"האהוב על המשפחה","Happy chorus":"פזמון שמח","Old-school dance hit":"להיט ריקודים של פעם","Classic ballad":"בלדה קלאסית","Retro party song":"שיר מסיבה רטרו","Pop":"פופ","Dance":"דאנס","Electronic":"אלקטרוני","Acoustic":"אקוסטי","Ambient":"אמביינט","Instrumental":"אינסטרומנטלי","Funk":"פאנק","Indie":"אינדי","Retro pop":"פופ רטרו","Disco":"דיסקו","Soul":"סול","Recommended tracks":"רצועות מומלצות","Guest Song Reel · Rankings":"קרוסלת שירי האורחים · דירוג","Rankings":"דירוג","4 of 10 choices made":"4 מתוך 10 בחירות בוצעו","Submitted by Sara":"נשלח על ידי Sara","Submitted by David":"נשלח על ידי David","Submitted by Maya":"נשלח על ידי Maya","Submitted by":"נשלח על ידי","Guest Song Board":"לוח שירי האורחים","Event playlist":"פלייליסט האירוע","Create playlist in Apple Music or Spotify":"יצירת פלייליסט ב-Apple Music או ב-Spotify","Capture":"צילום","App navigation":"ניווט באפליקציה","Manage Events":"ניהול אירועים","Create Guest Invitations":"יצירת הזמנות לאורחים","Invite & Notify":"הזמנה ושליחת התראות","Celebration updates":"עדכוני חגיגה","Co-administrator":"מנהל משותף","Review queue":"תור לבדיקה","3 pending ›":"3 ממתינים ›","3 pending":"3 ממתינים","pending":"ממתינים","Itinerary tools":"כלי מסלול","Close":"סגירה","Review queue · 3 pending":"תור לבדיקה · 3 ממתינים","Approve":"אישור","Reject":"דחייה","Delete":"מחיקה","Moment":"רגע","Comments":"תגובות","⬇ Save to library":"⬇ שמירה בספרייה","Save to library":"שמירה בספרייה","↗ Share":"↗ שיתוף","Share":"שיתוף","‹ Previous":"‹ הקודם","Previous":"הקודם","Next ›":"הבא ›","based on docs/redesign-proposal.md":"מבוסס על docs/redesign-proposal.md","about 18 min drive":"בערך 18 דק׳ נסיעה","about 15 min drive":"בערך 15 דק׳ נסיעה","°F ›":"°C ›"},"es-MX":{"GLIK photo-heavy redesign mockup":"Maqueta del rediseño de GLIK centrado en fotos","GLIK redesign mockup":"Maqueta del rediseño de GLIK","redesign mockup":"maqueta del rediseño","based on":"basado en","Choose app language":"Elegir el idioma de la aplicación","Notifications, Activity, 4 unread":"Notificaciones, Actividad, 4 sin leer","Mockup pages":"Páginas de la maqueta","Celebrations":"Celebraciones","Moments":"Momentos","Events":"Eventos","Booth":"Cabina","Messages":"Mensajes","Music":"Música","Host queue":"Cola del anfitrión","Activity":"Actividad","Me":"Yo","+ Create":"+ Crear","Join with code":"Unirse con código","Celebration hero for an invitation preview":"Imagen de celebración para la vista previa de una invitación","Invitation from Maya · B’nai Mitzvah":"Invitación de Maya · B’nai Mitzvah","Your invitation includes 3 events: Welcome Dinner, Shabbat Service, Saturday Night Party":"Tu invitación incluye 3 eventos: cena de bienvenida, servicio de Shabat, fiesta del sábado por la noche","Accept":"Aceptar","Decline":"Rechazar","Elie and Yaara":"Elie y Yaara","● Live":"● En vivo","Live":"En vivo","San Diego · This weekend":"San Diego · Este fin de semana","Ocean adventure":"Aventura en el océano","Anticipation · 12 days":"Anticipación · 12 días","Anticipation":"Anticipación","12 days":"12 días","Family Ocean Trip":"Viaje familiar al océano","Family trip":"Viaje familiar","Growing up":"Creciendo","Memory capsule":"Cápsula de recuerdos","Growing Up Together":"Creciendo juntos","Past celebration":"Celebración pasada","Invitation to Elie & Yaara’s B’nai Mitzvah":"Invitación al B’nai Mitzvah de Elie y Yaara","Maya invited you. Includes 3 events.":"Maya te invitó. Incluye 3 eventos.","Branch invitation: Shared alternate plan":"Invitación a una rama: plan alternativo compartido","Beach morning with Grandma · Accept or decline":"Mañana en la playa con la abuela · Aceptar o rechazar","3 unread messages":"3 mensajes sin leer","@everyone: Dinner starts at 6:30. Jump to first unread.":"@everyone: La cena empieza a las 6:30. Ir al primer mensaje sin leer.","New photos in Moments":"Fotos nuevas en Momentos","12 new photos were shared.":"Se compartieron 12 fotos nuevas.","Guest Song Reel":"Carrusel de canciones de invitados","A song you liked was added to the reel.":"Se agregó al carrusel una canción que te gustó.","Morning summary":"Resumen matutino","Today’s events, weather and clothing guidance.":"Eventos de hoy, clima y recomendaciones de vestimenta.","Yesterday":"Ayer","Nickname · Edit":"Apodo · Editar","Nickname":"Apodo","Edit":"Editar","Language":"Idioma","Celebration Alerts":"Alertas de celebración","On ›":"Activadas ›","On":"Activadas","Temperature units":"Unidades de temperatura","Blocked participants":"Participantes bloqueados","Account":"Cuenta","Elie and Yaara standing together by a stone wall overlooking the coast":"Elie y Yaara de pie juntos junto a un muro de piedra frente a la costa","Back to Celebrations":"Volver a Celebraciones","Host ▾":"Anfitrión ▾","Host":"Anfitrión","Activity, 4 unread":"Actividad, 4 sin leer","● Live · Celebration weekend":"● En vivo · Fin de semana de celebración","Live · Celebration weekend":"En vivo · Fin de semana de celebración","Celebration weekend":"Fin de semana de celebración","Elie & Yaara · Friday–Sunday · San Diego":"Elie y Yaara · Viernes–domingo · San Diego","Friday–Sunday":"Viernes–domingo","Celebration tabs":"Pestañas de la celebración","Live photo strip":"Tira de fotos en vivo","photos":"fotos","Getting started":"Primeros pasos","Dismiss":"Descartar","Turn on Celebration Alerts":"Activar alertas de celebración","Add events to calendar":"Agregar eventos al calendario","Share a photo":"Compartir una foto","Suggest a song":"Sugerir una canción","Filters":"Filtros","All":"Todo","Photos":"Fotos","Video":"Video","Audio":"Audio","Mine":"Mías","Shuffle":"Mezclar","Layout":"Diseño","Feed":"Feed","Grid":"Cuadrícula","↑ 3 new moments":"↑ 3 momentos nuevos","3 new moments":"3 momentos nuevos","Saturday · Saturday Night Party":"Sábado · Fiesta del sábado por la noche","Saturday":"Sábado","Saturday Night Party":"Fiesta del sábado por la noche","Uncle":"Tío","Photo":"Foto","Family by the ocean with a paddleboard":"Familia junto al océano con una tabla de remo","So proud of you both!":"¡Muy orgullosos de ustedes dos!","Love":"Me encanta","Celebrate":"Celebrar","Like":"Me gusta","· View all":"· Ver todo","View all":"Ver todo","Cousin":"Prima","Surfer at sunset":"Surfista al atardecer","Sunset before the party":"Atardecer antes de la fiesta","Wow":"Asombro","Laugh":"Risa","Grandpa":"Abuelo","Grandfather":"Abuelo","Audio blessing · 1:12":"Bendición de audio · 1:12","Audio blessing":"Bendición de audio","Awesome":"Increíble","Friday · Welcome Dinner":"Viernes · Cena de bienvenida","Friday":"Viernes","Welcome Dinner":"Cena de bienvenida","Honoree":"Festejada","Elie and Yaara posing in figure-shaped cutouts":"Elie y Yaara posando en recortes con forma de figuras","Growing up together":"Creciendo juntos","Aunt":"Tía","Music stage artwork":"Ilustración de escenario musical","Ready for the dance floor":"Listos para la pista de baile","Itinerary ▾":"Itinerario ▾","Itinerary":"Itinerario","Your invitation includes 4 events":"Tu invitación incluye 4 eventos","Sunny · Light jacket in the evening":"Soleado · Chamarra ligera por la noche","Sunny":"Soleado","Light jacket in the evening":"Chamarra ligera por la noche","Directions":"Cómo llegar","Next":"Siguiente","Shabbat Service":"Servicio de Shabat","Congregation hall · Full address shown here":"Salón de la congregación · La dirección completa se muestra aquí","Congregation hall":"Salón de la congregación","Full address shown here":"La dirección completa se muestra aquí","Leave by":"Salir antes de las","about":"aprox.","min drive":"min en auto","⑂ Shared alternate plan":"⑂ Plan alternativo compartido","Shared alternate plan":"Plan alternativo compartido","Beach afternoon":"Tarde en la playa","Suggested by Grandma · Joining this plan: Grandma, David":"Sugerido por la abuela · Se unen a este plan: la abuela, David","Suggested by Grandma":"Sugerido por la abuela","Joining this plan: Grandma, David":"Se unen a este plan: la abuela, David","Grandma":"la abuela","overnight":"hasta tarde","Ends Sunday 12:30 AM · Ballroom":"Termina el domingo a las 12:30 AM · Salón de baile","Sunday":"domingo","Ballroom":"Salón de baile","🎵 Playlist":"🎵 Playlist","Playlist":"Playlist","Travel":"Viaje","Travel recommendations":"Recomendaciones de viaje","Map search ›":"Buscar en el mapa ›","Map search":"Buscar en el mapa","Add or edit events":"Agregar o editar eventos","Modify or Suggest Itinerary":"Modificar o sugerir itinerario","AI itinerary":"Itinerario con IA","Import itinerary":"Importar itinerario","Manage co-administrator":"Administrar coadministrador","Print or save schedule PDF":"Imprimir o guardar el programa en PDF","Add to calendar":"Agregar al calendario","‹ Back":"‹ Volver","Back":"Volver","Memory Booth":"Cabina de recuerdos","Share a photo, a short video or a voice blessing.":"Comparte una foto, un video corto o una bendición de voz.","📷 Photo":"📷 Foto","🎥 Video":"🎥 Video","🎙️ Audio":"🎙️ Audio","Take a photo or add from library":"Tomar una foto o agregar desde la biblioteca","Up to 20 seconds":"Hasta 20 segundos","Record a blessing":"Grabar una bendición","Record":"Grabar","Preview":"Vista previa","Consent to share":"Consentimiento para compartir","Submit":"Enviar","Your uploads":"Tus cargas","Waiting for review":"En espera de revisión","Private group conversation · members only":"Conversación grupal privada · solo miembros","Can’t wait to see everyone tonight!":"¡No puedo esperar a ver a todos esta noche!","Dinner starts at 6:30.":"La cena empieza a las 6:30.","— First unread —":"— Primer mensaje sin leer —","First unread":"Primer mensaje sin leer","You":"Tú","David: Dinner starts at 6:30.":"David: La cena empieza a las 6:30.","We’ll be there!":"¡Ahí estaremos!","@Aaron is the playlist ready?":"@Aaron, ¿ya está lista la playlist?","is the playlist ready?":"¿ya está lista la playlist?","Message the celebration…":"Escribe a la celebración…","Music artwork":"Ilustración musical","Mood Vibes":"Ambientes musicales","🎉 Party":"🎉 Fiesta","🌊 Chill":"🌊 Relax","✨ Feel-good":"✨ Buen ánimo","💛 Throwback":"💛 Retro","Party":"Fiesta","Chill":"Relax","Feel-good":"Buen ánimo","Feel-Good":"Buen ánimo","Throwback":"Retro","Start swiping ›":"Empezar a deslizar ›","Start swiping":"Empezar a deslizar","Start a Party swipe session":"Iniciar una sesión de deslizamiento de Fiesta","Start a Chill swipe session":"Iniciar una sesión de deslizamiento de Relax","Start a Feel-good swipe session":"Iniciar una sesión de deslizamiento de Buen ánimo","Start a Throwback swipe session":"Iniciar una sesión de deslizamiento de Retro","Discover":"Descubrir","Recommended tracks by mood and genre · placeholder data":"Pistas recomendadas por ambiente y género · datos de ejemplo","placeholder data":"datos de ejemplo","Discovery views":"Vistas de descubrimiento","Swipe":"Deslizar","Browse":"Explorar","Swipe through tracks":"Deslizar entre pistas","Session:":"Sesión:","All moods":"Todos los ambientes","Done":"Listo","You’ve seen every track in this session":"Ya viste todas las pistas de esta sesión","Saved tracks are listed below. Pick another vibe to keep discovering.":"Las pistas guardadas aparecen abajo. Elige otro ambiente para seguir descubriendo.","Start again":"Empezar de nuevo","Skip track":"Omitir pista","Undo last swipe":"Deshacer el último deslizamiento","Save track":"Guardar pista","Save":"Guardar","Skip":"Omitir","← Swipe left to skip · Swipe right to save →":"← Desliza a la izquierda para omitir · Desliza a la derecha para guardar →","Swiping needs JavaScript. You can still browse the recommended tracks below.":"Para deslizar se necesita JavaScript. Aun así puedes explorar abajo las pistas recomendadas.","Saved tracks":"Pistas guardadas","Swipe right or tap ♥ to save a track.":"Desliza a la derecha o toca ♥ para guardar una pista.","Browse recommended tracks":"Explorar pistas recomendadas","Browse recommendations":"Explorar recomendaciones","Filter by mood, then start swiping from any track":"Filtra por ambiente y luego empieza a deslizar desde cualquier pista","Mood filter":"Filtro de ambiente","Swipe ›":"Deslizar ›","Guest pick by Sara":"Selección de invitada de Sara","Guest pick by Elie":"Selección de invitado de Elie","Guest pick by Yaara":"Selección de invitada de Yaara","Guest pick by David":"Selección de invitado de David","Guest pick by Maya":"Selección de invitada de Maya","Guest pick by Grandpa":"Selección de invitado del abuelo","Guest pick":"Selección de invitado","Dance track":"Pista bailable","Dance-floor anthem":"Himno de pista de baile","Celebration pop":"Pop de celebración","Late-night remix":"Remix nocturno","Sunset song":"Canción del atardecer","Ocean breeze":"Brisa del océano","Acoustic evening":"Noche acústica","Soft piano":"Piano suave","Sunny singalong":"Canción soleada para cantar juntos","Good-day groove":"Ritmo de buen día","Family favorite":"Favorita de la familia","Happy chorus":"Coro alegre","Old-school dance hit":"Éxito bailable de antaño","Classic ballad":"Balada clásica","Retro party song":"Canción de fiesta retro","Pop":"Pop","Dance":"Dance","Electronic":"Electrónica","Acoustic":"Acústica","Ambient":"Ambiental","Instrumental":"Instrumental","Funk":"Funk","Indie":"Indie","Retro pop":"Pop retro","Disco":"Disco","Soul":"Soul","Recommended tracks":"Pistas recomendadas","Guest Song Reel · Rankings":"Carrusel de canciones de invitados · Clasificación","Rankings":"Clasificación","4 of 10 choices made":"4 de 10 elecciones hechas","Submitted by Sara":"Enviado por Sara","Submitted by David":"Enviado por David","Submitted by Maya":"Enviado por Maya","Submitted by":"Enviado por","Guest Song Board":"Tablero de canciones de invitados","Event playlist":"Playlist del evento","Create playlist in Apple Music or Spotify":"Crear playlist en Apple Music o Spotify","Capture":"Captura","App navigation":"Navegación de la aplicación","Manage Events":"Administrar eventos","Create Guest Invitations":"Crear invitaciones para invitados","Invite & Notify":"Invitar y notificar","Celebration updates":"Actualizaciones de la celebración","Co-administrator":"Coadministrador","Review queue":"Cola de revisión","3 pending ›":"3 pendientes ›","3 pending":"3 pendientes","pending":"pendientes","Itinerary tools":"Herramientas de itinerario","Close":"Cerrar","Review queue · 3 pending":"Cola de revisión · 3 pendientes","Approve":"Aprobar","Reject":"Rechazar","Delete":"Eliminar","Moment":"Momento","Comments":"Comentarios","⬇ Save to library":"⬇ Guardar en la biblioteca","Save to library":"Guardar en la biblioteca","↗ Share":"↗ Compartir","Share":"Compartir","‹ Previous":"‹ Anterior","Previous":"Anterior","Next ›":"Siguiente ›","based on docs/redesign-proposal.md":"basado en docs/redesign-proposal.md","about 18 min drive":"aprox. 18 min en auto","about 15 min drive":"aprox. 15 min en auto","°F ›":"°C ›"}};
+  /* GLIK_I18N_END */
+  var currentLang = 'en-US';
+  var SEPS = [' · ', ' – ', '–', '—', ', ', ': ', '— ', ':'];
+  var textState = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var attrState = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var baseTitle = document.title;
+
+  function dictFor(code){ return I18N[code] || null; }
+  function lookup(core, dict){
+    if (!core) return null;
+    if (Object.prototype.hasOwnProperty.call(dict, core)) return dict[core];
+    return null;
+  }
+  function canadian(s){
+    return s.replace(/\bfavorite/g, 'favourite').replace(/\bFavorite/g, 'Favourite')
+            .replace(/\bHonoree\b/g, 'Honouree');
+  }
+  function to24(h, m, ap){
+    h = parseInt(h, 10);
+    if (/PM/i.test(ap) && h !== 12) h += 12;
+    if (/AM/i.test(ap) && h === 12) h = 0;
+    return (h < 10 ? '0' : '') + h + ':' + m;
+  }
+  function localizeFormats(s, code){
+    if (code === 'fr' || code === 'he') {
+      s = s.replace(/\b(\d{1,2}):(\d{2})\s?([AP]M)\b/g, function(_, h, m, ap){ return to24(h, m, ap); });
+      s = s.replace(/\b(\d{1,2})\s([AP]M)\b/g, function(_, h, ap){ return to24(h, '00', ap).replace(':00', code === 'fr' ? ' h' : ':00'); });
+    }
+    if (code === 'fr') {
+      s = s.replace(/(\d) h\b/g, '$1 h');
+    }
+    if (code === 'en-CA') {
+      // Canadian English commonly shows clock times as in the US in this mockup; keep times.
+    }
+    if (code !== 'en-US' && code !== 'en-CA') {
+      s = s.replace(/(\d+(?:\.\d+)?)°F\b/g, function(_, f){ return Math.round((parseFloat(f) - 32) * 5 / 9) + '°C'; });
+    } else if (code === 'en-CA') {
+      s = s.replace(/(\d+(?:\.\d+)?)°F\b/g, function(_, f){ return Math.round((parseFloat(f) - 32) * 5 / 9) + '°C'; });
+    }
+    return s;
+  }
+  function trCore(core, code, dict, depth){
+    var hit = lookup(core, dict);
+    if (hit !== null) return hit;
+    var m;
+    if ((m = core.match(/^(\d+) of (\d+)$/))) {
+      var of = {fr:' sur ', he:' מתוך ', 'es-MX':' de '}[code] || ' of ';
+      return m[1] + of + m[2];
+    }
+    if ((m = core.match(/^(\d+) comments?$/))) {
+      var w = {fr: (m[1] === '1' ? 'commentaire' : 'commentaires'), he:'תגובות', 'es-MX': (m[1] === '1' ? 'comentario' : 'comentarios')}[code];
+      return w ? m[1] + ' ' + w : core;
+    }
+    if ((m = core.match(/^(\d+)m$/))) return code === 'he' ? m[1] + ' דק׳' : m[1] + ' min';
+    if ((m = core.match(/^(\d+)h$/))) return code === 'he' ? m[1] + ' שע׳' : m[1] + ' h';
+    if ((m = core.match(/^(.*?)(\s\d+)$/))) { // reactions such as "❤️ Love 24"
+      var inner = trCore(m[1], code, dict, depth + 1);
+      if (inner !== m[1]) return inner + m[2];
+    }
+    if (depth < 4) {
+      for (var i = 0; i < SEPS.length; i++) {
+        var sep = SEPS[i];
+        if (core.indexOf(sep) > 0) {
+          var parts = core.split(sep), changed = false;
+          var out = parts.map(function(p){
+            var t = trPart(p, code, dict, depth + 1);
+            if (t !== p) changed = true;
+            return t;
+          });
+          if (changed) {
+            var joiner = sep;
+            if (code === 'fr' && sep === ': ') joiner = ' : ';
+            return out.join(joiner);
+          }
+        }
+      }
+      // leading/trailing symbols and emoji, e.g. "● Live", "‹ Back", "❤️ Love", "🔀 Shuffle"
+      if ((m = core.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u)) && (m[1] || m[3]) && m[2]) {
+        var mid = trCore(m[2], code, dict, depth + 1);
+        if (mid !== m[2]) return m[1] + mid + m[3];
+      }
+    }
+    return core;
+  }
+  function trPart(p, code, dict, depth){
+    var lead = p.match(/^\s*/)[0], trail = p.match(/\s*$/)[0];
+    var core = p.trim();
+    return lead + trCore(core, code, dict, depth) + trail;
+  }
+  function translateString(en, code){
+    if (code === 'en-US') return en;
+    if (code === 'en-CA' && en.trim() === '°F ›') return en.replace('°F', '°C');
+    var lead = en.match(/^\s*/)[0], trail = en.match(/\s*$/)[0];
+    var core = en.trim();
+    if (!core) return en;
+    var res = core;
+    if (code === 'en-CA') res = canadian(core);
+    else {
+      var dict = dictFor(code);
+      if (dict) res = trCore(core, code, dict, 0);
+    }
+    res = localizeFormats(res, code);
+    return lead + res + trail;
+  }
+  // Reverse lookup: if dynamic code copied already-translated text, recover the English source.
+  function recoverEnglish(value, code){
+    if (code === 'en-US' || !value) return value;
+    var dict = dictFor(code);
+    if (!dict) return value;
+    var core = value.trim();
+    for (var k in dict) { if (dict[k] === core && k !== core) return value.replace(core, k); }
+    return value;
+  }
+  function translateTextNode(n){
+    if (!textState) return;
+    var st = textState.get(n);
+    var cur = n.nodeValue;
+    if (!st || (cur !== st.out && cur !== st.en)) {
+      st = {en: recoverEnglish(cur, st ? st.code : 'en-US'), out: null};
+    }
+    var out = translateString(st.en, currentLang);
+    st.out = out; st.code = currentLang;
+    textState.set(n, st);
+    if (cur !== out) n.nodeValue = out;
+  }
+  var ATTRS = ['aria-label', 'title', 'placeholder', 'alt'];
+  function translateAttrs(el){
+    if (!attrState) return;
+    var st = attrState.get(el) || {};
+    ATTRS.forEach(function(a){
+      if (!el.hasAttribute(a)) return;
+      var cur = el.getAttribute(a);
+      var s = st[a];
+      if (!s || (cur !== s.out && cur !== s.en)) s = {en: recoverEnglish(cur, s ? s.code : 'en-US')};
+      if (!s.en) { st[a] = s; return; }
+      var out = translateString(s.en, currentLang);
+      s.out = out; s.code = currentLang;
+      st[a] = s;
+      if (cur !== out) el.setAttribute(a, out);
     });
-  });
+    attrState.set(el, st);
+  }
+  function translateTree(root){
+    if (!root) return;
+    if (root.nodeType === 3) { translateTextNode(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 11 && root.nodeType !== 9) return;
+    if (root.nodeType === 1) {
+      if (/^(SCRIPT|STYLE)$/.test(root.tagName)) return;
+      translateAttrs(root);
+    }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        if (n.nodeType === 1 && (/^(SCRIPT|STYLE)$/.test(n.tagName))) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeType === 3) translateTextNode(n);
+      else translateAttrs(n);
+    }
+  }
+  var observer = null;
+  function startObserver(){
+    if (!window.MutationObserver || observer) return;
+    observer = new MutationObserver(function(records){
+      observer.disconnect();
+      records.forEach(function(r){
+        if (r.type === 'childList') Array.prototype.forEach.call(r.addedNodes, translateTree);
+        else if (r.type === 'characterData') translateTextNode(r.target);
+        else if (r.type === 'attributes') translateAttrs(r.target);
+      });
+      observe();
+    });
+    observe();
+  }
+  function observe(){
+    observer.observe(document.documentElement, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:ATTRS});
+  }
   function setLanguage(code){
     var info = langNames[code] || langNames['en-US'];
+    if (!langNames[code]) code = 'en-US';
+    currentLang = code;
     document.documentElement.lang = code;
     document.documentElement.dir = info.dir;
     $('#langLabel').textContent = info.short;
     $$('#langMenu [data-lang]').forEach(function(b){ b.setAttribute('aria-checked', String(b.dataset.lang === code)); });
-    var dict = translations[code] || {};
-    textNodes.forEach(function(t){
-      var key = t.en.trim();
-      var lead = t.en.match(/^\s*/)[0], trail = t.en.match(/\s*$/)[0];
-      t.node.textContent = dict[key] ? lead + dict[key] + trail : t.en;
-    });
+    translateTree(document.documentElement);
+    document.title = translateString(baseTitle, code);
+    var meLang = $('#meLanguage');
+    if (meLang) meLang.textContent = info.native + ' ›';
     try { localStorage.setItem('glik-mockup-language', code); } catch (e) {}
   }
   function closeLang(){ $('#langMenu').classList.add('hidden'); $('#langBtn').setAttribute('aria-expanded','false'); }
@@ -992,6 +1163,7 @@ html[dir="rtl"] .g-watermark.celebrations{left:50%;right:auto;transform:translat
   var savedLang = 'en-US';
   try { savedLang = localStorage.getItem('glik-mockup-language') || 'en-US'; } catch (e) {}
   if (!langNames[savedLang]) savedLang = 'en-US';
+  startObserver();
   setLanguage(savedLang);
 
 
@@ -1201,6 +1373,7 @@ html[dir="rtl"] .g-watermark.celebrations{left:50%;right:auto;transform:translat
   $$('.ctabs [data-tab]').forEach(function(b){ b.addEventListener('click', function(){ history.replaceState(null, '', '#' + b.dataset.tab); }); });
   $$('.bottomnav [data-app]').forEach(function(b){ b.addEventListener('click', function(){ history.replaceState(null, '', '#' + b.dataset.app); }); });
   applyHash();
+  setLanguage(currentLang);
 })();
 </script>
 </body>
